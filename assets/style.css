@@ -1,34 +1,42 @@
-/* Rivetwright site. System fonts only, no external requests. */
+/* Rivetwright site. Lap Joint brand. Self-hosted fonts, no external requests. */
+@font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk-latin-var.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 :root {
   color-scheme: light dark;
-  --bg: #faf9f6;
-  --bg-alt: #f1efe9;
+  --bg: #f5f4f0;
+  --bg-alt: #edebe6;
   --surface: #ffffff;
-  --text: #1d2230;
-  --muted: #525a6b;
-  --border: #ddd9d0;
-  --accent: #b5621a;
-  --accent-strong: #8f4c12;
+  --text: #121417;
+  --muted: #5f636a;
+  --border: #dcd9d2;
+  --accent: #c2360f;
+  --accent-strong: #9e2e12;
   --accent-text: #ffffff;
-  --link: #1f4f9a;
-  --code-bg: #eeece6;
-  --navy: #1f2a44;
-  --shadow: 0 1px 2px rgba(20, 24, 36, .06), 0 8px 24px rgba(20, 24, 36, .06);
-  --radius: 14px;
+  --link: #ad2f0d;
+  --code-bg: #eae8e2;
+  --tile: #121417;
+  --tile-text: #f5f4f0;
+  --shadow: 0 1px 2px rgba(18, 20, 23, .06), 0 8px 24px rgba(18, 20, 23, .06);
+  --radius: 12px;
+  --font: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #11141b;
-    --bg-alt: #171b24;
-    --surface: #1a1f2a;
-    --text: #e8e6e1;
-    --muted: #a9afbd;
-    --border: #2c3342;
-    --accent: #e08a3c;
-    --accent-strong: #f0a35c;
-    --accent-text: #14110c;
-    --link: #8fb4f0;
-    --code-bg: #232937;
+    --bg: #0e0f11;
+    --bg-alt: #141518;
+    --surface: #1a1c20;
+    --text: #f2f1ec;
+    --muted: #9a9ea6;
+    --border: #2a2d33;
+    --accent: #ff6a3d;
+    --accent-strong: #ff8a63;
+    --accent-text: #121417;
+    --link: #ff8a63;
+    --code-bg: #24262b;
+    --tile: #2a2d33;
+    --tile-text: #f2f1ec;
     --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
   }
 }
@@ -39,7 +47,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font);
   font-size: 17px;
   line-height: 1.65;
 }
@@ -48,7 +56,7 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--mono);
   font-size: .9em;
   background: var(--code-bg);
   padding: .1em .35em;
@@ -63,14 +71,15 @@ code {
 .site-header { border-bottom: 1px solid var(--border); background: var(--bg); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; flex-wrap: wrap; padding-block: .5rem; }
 .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; letter-spacing: -.01em; }
-.brand img { width: 30px; height: 30px; }
+.brand { line-height: 0; }
+.brand img { width: auto; height: 30px; }
 .nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .95rem; }
 .nav a { color: var(--muted); text-decoration: none; }
 .nav a:hover { color: var(--text); }
 
 /* Hero */
 .hero { padding: 4.5rem 0 3.5rem; }
-.hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.12; letter-spacing: -.025em; margin: 0 0 1.25rem; max-width: 20ch; }
+.hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 600; margin: 0 0 1.25rem; max-width: 20ch; }
 .hero .lead { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); max-width: 60ch; margin: 0 0 2rem; }
 .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
 .btn {
@@ -88,8 +97,8 @@ code {
 /* Sections */
 section { padding: 3.5rem 0; }
 section.alt { background: var(--bg-alt); border-block: 1px solid var(--border); }
-h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -.02em; margin: 0 0 1.5rem; line-height: 1.2; }
-h3 { font-size: 1.15rem; margin: 0 0 .5rem; line-height: 1.3; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -.03em; font-weight: 600; margin: 0 0 1.5rem; line-height: 1.2; }
+h3 { font-weight: 600; font-size: 1.15rem; margin: 0 0 .5rem; line-height: 1.3; }
 p { margin: 0 0 1rem; }
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 .cols article { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
@@ -114,8 +123,7 @@ p { margin: 0 0 1rem; }
 /* Steps */
 .steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: 1rem; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
-.steps li::before { content: counter(step); width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--navy); color: #f4f1ea; display: grid; place-items: center; font-weight: 700; }
-@media (prefers-color-scheme: dark) { .steps li::before { background: #2f3b57; } }
+.steps li::before { content: counter(step); width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--tile); color: var(--tile-text); display: grid; place-items: center; font-weight: 700; }
 .steps p { margin: 0; }
 
 /* Proof */
