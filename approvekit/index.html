@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApproveKit: Page Approval and Sign-off for Confluence</title>
+<meta name="description" content="Page approvals and sign-off for Confluence Cloud, with an optional edit lock after approval. By Rivetwright.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rivetwright">
+<meta property="og:title" content="ApproveKit: Page Approval and Sign-off for Confluence">
+<meta property="og:description" content="Page approvals and sign-off for Confluence Cloud, with an optional edit lock after approval. By Rivetwright.">
+<meta property="og:image" content="https://rivetwright.com/assets/og.png">
+<meta property="og:url" content="https://rivetwright.com/approvekit/">
+<link rel="canonical" href="https://rivetwright.com/approvekit/">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/approvekit.css">
+<!-- PostHog cookieless web analytics -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_x7SHztGDAv9c3tkpWSRxBiHbcs76fkwqwhf5vxDLqLgv', {
+  api_host: 'https://us.i.posthog.com',
+  cookieless_mode: 'always',
+  capture_pageview: true,
+  capture_pageleave: true,
+  autocapture: true,
+  disable_session_recording: true,
+  disable_surveys: true
+})</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source srcset="../assets/brand/lockup-horizontal-dark.svg" media="(prefers-color-scheme: dark)"><img src="../assets/brand/lockup-horizontal.svg" alt="Rivetwright" width="157" height="30"></picture></a>
+    <nav class="nav" aria-label="ApproveKit">
+      <a href="./">ApproveKit</a>
+      <a href="./support/">Support</a>
+      <a href="mailto:hello@rivetwright.com">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section>
+    <div class="wrap doc">
+      <ul class="subnav" aria-label="ApproveKit pages">
+        <li><a href="./" aria-current="page">Overview</a></li>
+        <li><a href="./support/">Support & docs</a></li>
+        <li><a href="./privacy/">Privacy</a></li>
+        <li><a href="./terms/">Terms</a></li>
+      </ul>
+
+      <div class="doc-hero">
+        <img src="../assets/approvekit/approvekit-logo-144.png" alt="ApproveKit logo" width="72" height="72">
+        <div>
+          <p class="eyebrow">By Rivetwright</p>
+          <h1 style="margin:0">ApproveKit</h1>
+        </div>
+      </div>
+      <p class="lead" style="font-size:1.2rem;color:var(--muted)">Page approvals and sign-off for Confluence Cloud, with an optional edit lock after approval.</p>
+      <p>Ask 1 to 5 people to approve a Confluence page, see the status under the title, and optionally lock edits once everyone approves. Full history with CSV export. Runs on Atlassian.</p>
+
+      <h2>What it does</h2>
+      <div class="cols" style="grid-template-columns:1fr;gap:1rem">
+        <article>
+          <h3>Get sign-off without leaving the page</h3>
+          <p>Editors ask 1 to 5 people to approve a page. Approvers approve or reject with an optional comment, and the status shows in the byline under the page title.</p>
+        </article>
+        <article>
+          <h3>Lock edits after approval</h3>
+          <p>When everyone approves, ApproveKit can restrict editing on the page. If the page is changed later, the approval is marked stale and the lock is removed. Space admins can unlock at any time.</p>
+        </article>
+        <article>
+          <h3>Keep a clear approval history</h3>
+          <p>Every request, decision, lock, and change is recorded. Export a page's history, or a whole space's history, as CSV. Deactivated approvers are skipped so a request doesn't get stuck.</p>
+        </article>
+      </div>
+
+      <h2 id="plans">Page approvals on Confluence Standard</h2>
+      <p>Confluence's own approvals are available only on the Premium and Enterprise plans. ApproveKit adds page approvals to Confluence Cloud for teams that want sign-off without moving to a higher Confluence plan.</p>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead><tr><th>Page approvals</th><th>Confluence Standard</th><th>Confluence Premium or Enterprise</th></tr></thead>
+          <tbody>
+            <tr><td>Confluence's built-in approvals</td><td>Not included</td><td>Included</td></tr>
+            <tr><td>ApproveKit</td><td>Adds page approvals, an optional edit lock after approval, and approval history with CSV export</td><td>Can be installed too</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="meta">Plan availability of Confluence's built-in approvals is from <a href="https://support.atlassian.com/confluence-cloud/docs/request-and-manage-approvals-in-confluence/">Atlassian's documentation</a>.</p>
+
+      <h2>Pricing</h2>
+      <div class="price-cards">
+        <div class="pkg">
+          <h3>Small sites</h3>
+          <p class="price">Free</p>
+          <p class="timeline">Sites with 10 or fewer users</p>
+        </div>
+        <div class="pkg featured">
+          <h3>Larger sites</h3>
+          <p class="price">$0.75</p>
+          <p class="timeline">Per user per month, for sites with 11 or more users, at every tier</p>
+        </div>
+      </div>
+      <ul>
+        <li>Billed by Atlassian through the Atlassian Marketplace. Free trial through the Marketplace.</li>
+        <li>If a subscription lapses, ApproveKit becomes read-only: status and history stay visible, new requests and decisions are paused, and a space admin can still unlock locked pages.</li>
+      </ul>
+
+      <h2>Good to know</h2>
+      <ul>
+        <li>ApproveKit works on pages. Blog posts and live docs are not supported.</li>
+        <li>Approvers are not notified in this version. They see the status when they open the page.</li>
+        <li>If a page already has its own restrictions when it is approved, ApproveKit leaves them alone and says so.</li>
+        <li>Space admins can change page restrictions, and can unlock a locked page at any time.</li>
+        <li>The edit lock needs page restrictions, which the Confluence Free plan does not have.</li>
+        <li>ApproveKit is built on Atlassian Forge. No data is sent outside Atlassian.</li>
+      </ul>
+
+      <h2>Support</h2>
+      <p>Email <a href="mailto:support@rivetwright.com">support@rivetwright.com</a>. We reply within 2 business days. Email only; no phone or chat support. See <a href="support/">support and documentation</a>, the <a href="privacy/">privacy policy</a>, and <a href="terms/">terms</a>.</p>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Rivetwright LLC</span>
+    <span><a href="./privacy/">Privacy</a> &middot; <a href="./terms/">Terms</a> &middot; <a href="./support/">Support</a> &middot; <a href="mailto:hello@rivetwright.com">hello@rivetwright.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

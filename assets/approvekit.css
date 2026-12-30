@@ -1,0 +1,21 @@
+
+/* ApproveKit pages */
+.doc { max-width: 760px; }
+.doc h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.1; letter-spacing: -.035em; font-weight: 600; margin: 0 0 .75rem; }
+.doc h2 { margin-top: 2.5rem; font-size: clamp(1.35rem, 2.5vw, 1.7rem); }
+.doc h3 { margin-top: 1.5rem; }
+.doc .meta { color: var(--muted); font-family: var(--mono); font-size: .9rem; }
+.doc-hero { display: flex; gap: 1.25rem; align-items: center; margin: 2rem 0 1rem; }
+.doc-hero img { width: 72px; height: 72px; border-radius: 16px; }
+.eyebrow { font-family: var(--mono); font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 .25rem; }
+.subnav { display: flex; gap: 1.1rem; flex-wrap: wrap; font-size: .95rem; margin: 0; padding: 0; list-style: none; }
+.subnav a[aria-current="page"] { color: var(--text); font-weight: 600; text-decoration: none; }
+.table-wrap { overflow-x: auto; margin: 1rem 0 1rem; }
+table.cmp { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); font-size: .97rem; }
+table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: .8rem 1rem; border-bottom: 1px solid var(--border); }
+table.cmp th { background: var(--bg-alt); font-weight: 600; }
+table.cmp tr:last-child td { border-bottom: 0; }
+.price-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1rem 0; }
+.price-cards .pkg .price { font-size: 1.8rem; }
+.doc .faq { margin-top: 1rem; }
+@media (max-width: 700px) { .price-cards { grid-template-columns: 1fr; } }
