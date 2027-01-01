@@ -30,8 +30,16 @@
   .site-footer a { overflow-wrap: anywhere; }
 }
 
+.home-custom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; align-items: center; }
+.home-custom p { color: var(--muted); max-width: 45ch; margin-bottom: 1.5rem; }
+.home-custom ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.home-custom li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; }
+@media (max-width: 760px) {
+  .home-custom { grid-template-columns: 1fr; }
+}
+
 @media (min-width: 360px) and (max-width: 560px) {
-  .home-page .site-header .wrap { flex-wrap: nowrap; gap: .5rem; }
   .home-page .brand img { height: 24px; }
-  .home-page .nav { gap: .65rem; font-size: .82rem; flex-wrap: nowrap; }
+  .home-page .site-header .wrap { gap: .35rem .75rem; }
+  .home-page .nav { gap: .25rem 1rem; font-size: .875rem; flex-wrap: wrap; }
 }

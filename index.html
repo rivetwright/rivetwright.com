@@ -30,7 +30,7 @@
 <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/home.css?v=2">
 <!-- PostHog cookieless web analytics -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -51,6 +51,7 @@ posthog.init('phc_x7SHztGDAv9c3tkpWSRxBiHbcs76fkwqwhf5vxDLqLgv', {
     <a class="brand" href="./"><picture><source srcset="assets/brand/lockup-horizontal-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/lockup-horizontal.svg" alt="Rivetwright" width="157" height="30"></picture></a>
     <nav class="nav" aria-label="Sections">
       <a href="#products">Products</a>
+      <a href="#custom-work">Custom work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -62,7 +63,7 @@ posthog.init('phc_x7SHztGDAv9c3tkpWSRxBiHbcs76fkwqwhf5vxDLqLgv', {
     <div class="wrap">
       <p class="home-eyebrow">Rivetwright LLC</p>
       <h1>We build software products of our own.</h1>
-      <p class="lead">We're a small software company in Las Vegas. We make tools for teams working in Confluence and for people who want to measure their training.</p>
+      <p class="lead">We're a small software company in Las Vegas. We build our own products and take on a few custom projects.</p>
       <div class="cta-row">
         <a class="btn" href="#products">See our products</a>
       </div>
@@ -101,7 +102,7 @@ posthog.init('phc_x7SHztGDAv9c3tkpWSRxBiHbcs76fkwqwhf5vxDLqLgv', {
               <h3><a href="https://workcapacity.io">WorkCapacity</a></h3>
             </div>
           </div>
-          <p class="home-status">Invite-only beta</p>
+          <p class="home-status">In development</p>
           <p class="home-product-desc">An iPhone fitness app that measures your training as physical work and power.</p>
           <ul>
             <li>Track a workout live or log it afterward.</li>
@@ -109,11 +110,25 @@ posthog.init('phc_x7SHztGDAv9c3tkpWSRxBiHbcs76fkwqwhf5vxDLqLgv', {
             <li>Track your results with the Work Capacity Index.</li>
           </ul>
           <div class="home-actions">
-            <a class="btn" href="https://workcapacity.io/beta">Join the invite-only beta</a>
-            <a class="home-secondary" href="https://workcapacity.io">Visit workcapacity.io</a>
+            <a class="btn" href="https://workcapacity.io">Visit workcapacity.io</a>
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="custom-work" aria-labelledby="custom-work-title">
+    <div class="wrap home-custom">
+      <div>
+        <h2 id="custom-work-title">Custom work</h2>
+        <p>We also take on a small number of fixed-price projects. We agree on the scope in writing before starting, and we handle the project by email.</p>
+        <a class="btn" href="mailto:hello@rivetwright.com?subject=Project%20inquiry">Tell us about your project</a>
+      </div>
+      <ul>
+        <li>Atlassian Forge apps for Confluence Cloud</li>
+        <li>AI integrations</li>
+        <li>MCP servers that connect SaaS APIs to AI assistants</li>
+      </ul>
     </div>
   </section>
 
